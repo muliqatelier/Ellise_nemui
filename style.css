@@ -1,48 +1,70 @@
-*{box-sizing:border-box}body{margin:0;background:#B4FFA65;color:#233b38;font:15px/1.6 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:40px 24px}header{border-bottom:1px solid #cbd8d3;padding-bottom:20px}small{letter-spacing:.2em;color:#52776c}h1{font-size:clamp(25px,4vw,42px);margin:8px 0}p{margin:8px 0}.notice{color:#80613c;font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.stats div,.filters,.table{background:white;border:1px solid #dbe4df;border-radius:12px}.stats div{padding:16px}.stats strong{display:block;font-size:30px}.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding:16px}label{display:flex;flex-direction:column;gap:5px;font-size:13px}label:first-child{flex:1;min-width:200px}input,select,button{font:inherit;padding:9px;border:1px solid #cbd8d3;border-radius:6px;background:white;color:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}.table{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{text-align:left;padding:12px 15px;border-bottom:1px solid #e5ebe8}th{background:#e8f0eb}th button{border:0;background:transparent;padding:0;font-weight:bold}tr:hover td{background:#f2f8f4}a{color:#246c60}nav{display:flex;justify-content:center;align-items:center;gap:15px;margin:20px}footer{text-align:center;color:#71827c;font-size:12px}@media(max-width:600px){main{padding:20px 12px}.stats div{padding:10px}.stats strong{font-size:23px}} 
-/* 搜尋區：桌面版固定五欄 */
-.search-filters {
+/* Ellise Song List — cleaned stylesheet */
+* { box-sizing: border-box; }
+body { margin: 0; background: #f8faf8; color: #233b38; font: 15px/1.6 system-ui, sans-serif; }
+main { max-width: 1200px; margin: auto; padding: 40px 24px; }
+header { border-bottom: 1px solid #cbd8d3; padding-bottom: 20px; }
+small { letter-spacing: .2em; color: #52776c; }
+h1 { font-size: clamp(25px, 4vw, 42px); margin: 8px 0; }
+p { margin: 8px 0; }
+.notice { color: #80613c; font-size: 13px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; }
+.stats div, .filters, .search-filters, .table { background: white; border: 1px solid #dbe4df; border-radius: 12px; }
+.stats div { padding: 16px; }
+.stats strong { display: block; font-size: 30px; }
+label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; }
+input, select, button { font: inherit; padding: 9px; border: 1px solid #cbd8d3; border-radius: 6px; background: white; color: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .4; cursor: default; }
+.table { overflow: auto; }
+table { border-collapse: collapse; width: 100%; white-space: nowrap; }
+th, td { text-align: left; padding: 12px 15px; border-bottom: 1px solid #e5ebe8; }
+th { background: #e8f0eb; }
+th button { border: 0; background: transparent; padding: 0; font-weight: bold; }
+tr:hover td { background: #f2f8f4; }
+a { color: #246c60; }
+nav { display: flex; justify-content: center; align-items: center; gap: 15px; margin: 20px; }
+footer { text-align: center; color: #71827c; font-size: 12px; }
+
+/* Works with either <section class="filters"> or class="search-filters"> */
+.filters, .search-filters {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2.8fr) 140px 140px auto;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 2.5fr) 132px 132px 84px;
   gap: 12px;
   align-items: end;
+  padding: 16px;
 }
-
-/* 防止過長的歌手名稱撐開版面 */
-.search-filters > label {
+.filters > label, .search-filters > label {
   display: flex;
   flex-direction: column;
-  min-width: 0;
   gap: 6px;
+  min-width: 0;
+  width: 100%;
+  grid-column: auto;
+  grid-row: auto;
 }
-
-.search-filters input,
-.search-filters select {
+.filters input, .filters select, .search-filters input, .search-filters select {
+  display: block;
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  box-sizing: border-box;
 }
-
-.search-filters select {
+#artist {
   text-overflow: ellipsis;
   white-space: nowrap;
+  overflow: hidden;
 }
-
-.search-filters #reset {
+#reset {
   white-space: nowrap;
+  width: 100%;
   align-self: end;
+  min-width: 0;
 }
-
-/* 平板與手機版：自動改成兩欄 */
-@media (max-width: 900px) {
-  .search-filters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+@media (max-width: 1050px) {
+  .filters, .search-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-/* 小手機：改成單欄 */
-@media (max-width: 520px) {
-  .search-filters {
-    grid-template-columns: minmax(0, 1fr);
-  }
+@media (max-width: 600px) {
+  main { padding: 20px 12px; }
+  .stats div { padding: 10px; }
+  .stats strong { font-size: 23px; }
+  .filters, .search-filters { grid-template-columns: minmax(0, 1fr); }
 }
