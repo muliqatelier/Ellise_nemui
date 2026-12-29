@@ -17,11 +17,12 @@
         可依歌曲名稱、原唱歌手及演唱日期進行搜尋。
       </p>
       <p class="notice">データは不定期に更新されます。／資料不定期更新。</p>
+      <p class="notice" id="last-updated" aria-live="polite">最終更新日：確認中…</p>
 
       <!-- 演唱紀錄的標註規則 -->
       <p>
-        ※【まずい歌】と記載されている曲は、Elliseが普段歌うレパートリーではなく、視聴者からのリクエスト(REQ)に応じて歌った曲です。<br>
-        ※ 標註為【まずい歌】的歌曲，是 Ellise 因應觀眾點歌(REQ)而演唱、並非平常會唱的歌曲。
+        ※【まずい歌】と記載されている曲は、Elliseが普段歌うレパートリーではなく、視聴者からのリクエストに応じて歌った曲です。<br>
+        ※ 標註為【まずい歌】的歌曲，是 Ellise 因應觀眾點歌而演唱、並非平常會唱的歌曲。
       </p>
       <p>
         ※ アーティスト名は検索しやすさを優先し、原則として実際の歌唱者名で統一しています。キャラクター名は省略しています。<br>
@@ -31,7 +32,7 @@
       <!-- 點歌規則與非官方資料庫聲明 -->
       <p>
         ※ 歌唱履歴がある曲でも、現在歌えることや通常のリクエスト料金で歌えることを保証するものではありません。リクエストの可否および料金については、Elliseさんご本人の判断が優先されます。<br>
-        ※ 即使有演唱紀錄，也不保證目前能夠演唱，或能以一般點歌費用演唱。是否接受點歌及其費用，皆以 Ellise 本人的判斷為準。
+        ※ 本網站為整理 Ellise 過往演唱紀錄的非官方資料庫。即使有演唱紀錄，也不保證目前能夠演唱，或能以一般點歌費用演唱。是否接受點歌及其費用，皆以 Ellise 本人的判斷為準。
       </p>
     </header>
 
@@ -98,6 +99,28 @@
       <p>非公式アーカイブ · Unofficial fan archive</p>
     </footer>
   </main>
+  <script>
+    // GitHub 上的 songs.csv 最近一次提交日期；只讀取資訊，不修改歌單資料。
+    fetch('https://api.github.com/repos/muliqatelier/Ellise_nemui/commits?path=songs.csv&per_page=1')
+      .then(response => {
+        if (!response.ok) throw new Error('GitHub API unavailable');
+        return response.json();
+      })
+      .then(commits => {
+        if (!Array.isArray(commits) || commits.length === 0) throw new Error('No CSV commits');
+        const commitDate = commits[0].commit?.committer?.date;
+        if (!commitDate) throw new Error('No commit date');
+        const date = new Date(commitDate);
+        if (Number.isNaN(date.getTime())) throw new Error('Invalid commit date');
+        const formatted = new Intl.DateTimeFormat('ja-JP', {
+          timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit'
+        }).format(date);
+        document.getElementById('last-updated').textContent = '最終更新日：' + formatted;
+      })
+      .catch(() => {
+        document.getElementById('last-updated').textContent = '最終更新日：取得できませんでした';
+      });
+  </script>
   <script src="script.js?v=2"></script>
 </body>
 </html>
