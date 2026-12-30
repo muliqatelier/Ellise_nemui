@@ -176,7 +176,7 @@ $('next').onclick = () => {
     render();
 };
 
-fetch('songs.csv', { cache: 'no-cache' })
+fetch('songs.csv?v=' + Date.now(), { cache: 'no-store' })
     .then(r => {
         if (!r.ok) throw Error(r.status);
         return r.text();
@@ -217,7 +217,8 @@ fetch('songs.csv', { cache: 'no-cache' })
 
         render();
     })
-    .catch(() => {
+    .catch(err => {
+        console.error('songs.csv の読み込みに失敗しました:', err);
         $('status').textContent =
-            'CSVを読み込めません。GitHub Pages またはローカルサーバーで開いてください。';
+            'CSVを読み込めません：' + (err && err.message ? err.message : '不明なエラー');
     });
